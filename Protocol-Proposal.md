@@ -22,7 +22,7 @@ len - byte length 2-255
 CI - byte continuity counter 
 (cmd)
 data
-CS - (0 - (sum of all bytes from len onwards)
+CS - (0 - (sum of all bytes from len onwards/or CRC - the STM32 has a hw CRC module)
 ```
 
 Note on continuity counter:
@@ -60,3 +60,8 @@ is this too complex?
 * It requires timeout implementations at both ends
 * The same code should work at both ends (ok, so I'll have to convert to JS).
 * Will it put others off from using it?
+
+Comments phail:
+* Why different base commands if Message is unsolicited or a response? Or do you just want to use one bit of the base command to flag it as a response? If so, I think it would be good to carry also the base message CI to link both.
+* But I'already get the feeling, that this is getting quite complex. Maybe just ACK every Message with the CI? And the response is sent as a separate message with a new CI.
+* Added proposal for CRC instead of checksum
