@@ -59,3 +59,4 @@ is this too complex?
 * It requires storage of the last message sent, and state at each end.
 * It requires timeout implementations at both ends
 * The same code should work at both ends (ok, so I'll have to convert to JS).
+* Will it put others off from using it?
