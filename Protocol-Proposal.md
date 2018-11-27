@@ -36,14 +36,20 @@ Notes:
 
 * All messages except ACK/NACK  will be responded to with ACK or NACK.
 
+Sending:
 * If an end sends a message, it should not send another until an ACK has been received.
 * If an end receives a NACK, it should resend the last message with the same CI, up to 2 retries.
 * If an end does not receive an ACK response within (TIMEOUT1), it should resend the last message with the same CI, up to 2 retries.
-* In receive, if a message and the time since the last character exceeds (TIMEOUT2), the incomming message should be discarded, and a NACK should be sent.
+
+Receiving:
+* if a message is received with the same CI as the last received message, ACK will be sent, but the message discarded.
+* if an ACK is received which contains the same CI as the last ACK, the ACK will be ignored.
+* if an ACK is received which contains a CI different to the last sent message, the ACK will be ignored. (?? implications??)
+* In receive, if in a message (SOM has been received) and the time since the last character exceeds (TIMEOUT2), the incomming message should be discarded, and a NACK should be sent with the CI of the message in progress or zero if no CI received yet.
 * sending messages and receiving messages are independent - e.g. if expecting an ACK, and a new message is received, the ACK should still be expected.
 
 * normally, characters received BETWEEN messages which are not SOM should be treated as ASCII commands.
-* implement a mode where non SOM characters between messages cause (TIMEOUT2) to be started, resulting in a NACK with CI of last received message + 1.
+* implement a mode where non SOM characters between messages cause (TIMEOUT2) to be started, resulting in a _NACK with CI of last received message + 1_.
 
 Timeouts:
 
