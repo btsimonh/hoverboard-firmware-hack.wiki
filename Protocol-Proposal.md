@@ -37,7 +37,7 @@ Notes:
 * All messages except ACK/NACK  will be responded to with ACK or NACK.
 
 Sending:
-* If an end sends a message, it should not send another until an ACK has been received.
+* If an end sends a message, it should not send another until an ACK has been received or all retries sent.
 * If an end receives a NACK, it should resend the last message with the same CI, up to 2 retries.
 * If an end does not receive an ACK response within (TIMEOUT1), it should resend the last message with the same CI, up to 2 retries.
 
