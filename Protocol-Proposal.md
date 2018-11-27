@@ -22,7 +22,7 @@ CI - byte continuity counter
 len - byte length 1-255
 (cmd)
 data - 0 to 254 bytes
-CS - (0 - (sum of all bytes from len onwards/or CRC - the STM32 has a hw CRC module)
+CS - (0 - (sum of all bytes from CI onwards/or CRC - the STM32 has a hw CRC module)
 ```
 
 Notes:
