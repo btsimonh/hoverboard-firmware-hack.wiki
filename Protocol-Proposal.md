@@ -61,3 +61,4 @@ is this too complex?
 * The same code should work at both ends (ok, so I'll have to convert to JS).
 * Will it put others off from using it?
 
+comments moved into an issue - so that we get email notifications...
