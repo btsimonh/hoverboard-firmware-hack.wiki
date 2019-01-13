@@ -19,7 +19,7 @@ to:
 ```
 0x02 - StartOfMessage ('SOM')
 CI - byte continuity counter 
-len - byte length 1-255
+len - byte length 1-255 ******* Note: len is cmd+(numbytes) - NOT INCLUDING SOM, CI, CS
 (cmd)
 data - 0 to 254 bytes
 CS - (0 - (sum of all bytes from CI onwards/or CRC - the STM32 has a hw CRC module)
